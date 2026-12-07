@@ -1,0 +1,54 @@
+ROBO MENOR PRECO - V2  (traz todas as variacoes ligadas a palavra)
+=====================================================================
+
+ANTES DE COMECAR
+  1. Emulador aberto, app Menor Preco na aba Pesquisa.
+  2. Nao mexer no emulador enquanto o robo roda.
+  (Nao precisa de Appium.)
+
+COMANDOS (abrir o CMD nesta pasta)
+
+  Planejar (nao pesquisa nada):
+    .venv\Scripts\python.exe robo_menor_preco_v2.py --fila fila_acougue_bovino.csv
+
+  Conferir a tela (nao pesquisa nada):
+    .venv\Scripts\python.exe robo_menor_preco_v2.py --verificar-tela
+
+  Pesquisar de verdade a fila toda:
+    .venv\Scripts\python.exe robo_menor_preco_v2.py --fila fila_acougue_bovino.csv --executar
+
+  So alguns itens (ex.: 3):     acrescente  --limite 3
+  Uma busca avulsa:             --termo "ACEM BOV" --executar
+  Consultas feitas a mao hoje:  --consultas-manuais-hoje 5
+
+COMO MONTA A BUSCA
+  Corta a descricao ate a palavra BOV:
+    "CONTRA FILE BOV FRIBOI 1953 KG CONG"  ->  "CONTRA FILE BOV"
+  Se comeca com DIANTEIRO/TRASEIRO, usa o corte do fim:
+    "TRASEIRO BOV RESF KG ALCATRA C/ MAMINHA"  ->  "ALCATRA BOV"
+  Para forcar outra busca, preencha a coluna "Termo" da fila.
+
+O QUE TRAZ
+  Todos os cartoes que tem a palavra pesquisada (acem kg, corte, pedaco,
+  vacuo, moido...), de todas as lojas, marcando:
+    Variacao: KG, CORTE, PEDACO, VACUO, MOIDA, BIFE, FATIADA...
+    Rede:     IG / NOVA ERA (nossa rede) / CONCORRENTE
+
+RESULTADOS  ->  pasta resultados_v2\<data_hora>\
+  relatorio_menor_preco.xlsx
+     - Resumo por produto  (IG menor preco + TODAS as variacoes do IG,
+                            concorrente mais barato, Nova Era no app)
+     - Todas as variacoes
+     - Tudo que apareceu
+  ofertas.csv  e  um .txt por busca (para auditoria)
+
+SEGURANCA
+  - Limite de 200 consultas por dia (controle\historico_robo_v2.db).
+  - O mesmo termo nao e pesquisado duas vezes no mesmo dia.
+  - Em caso de ERRO o robo para e nao repete sozinho.
+  - Sempre confira se o produto e mesmo equivalente antes de usar o preco.
+
+LIMITACAO CONHECIDA
+  A coluna "Oferta?" so e marcada quando o app informa o preco antigo no
+  cartao lido pela acessibilidade; preco riscado na tela pode nao aparecer.
+  Lojas da mesma rede com o mesmo preco aparecem uma vez so.
